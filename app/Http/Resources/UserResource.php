@@ -24,6 +24,10 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'email_verified_at' => $this->email_verified_at,
             'created_at' => $this->created_at,
+            // Muncul saat user diambil lewat $workspace->members (data dari tabel workspace_members).
+            'workspace_membership' => $this->whenPivotLoadedAs('membership', 'workspace_members', fn () => WorkspaceMemberResource::make($this->membership)),
+            // Muncul saat user diambil lewat $group->members (data dari tabel group_members).
+            'group_membership' => $this->whenPivotLoadedAs('membership', 'group_members', fn () => GroupMemberResource::make($this->membership)),
         ];
     }
 }
