@@ -42,6 +42,16 @@ describe('requesting a code', function () {
             ->and($storedCode->code_hash)->not->toBe($code);
     });
 
+    it('names the application in the email subject', function () {
+        config(['app.name' => 'Slatecrate']);
+        requestLoginCode('jane@example.com');
+
+        Notification::assertSentOnDemand(
+            EmailLoginCodeNotification::class,
+            fn (EmailLoginCodeNotification $notification, array $channels, AnonymousNotifiable $notifiable): bool => $notification->toMail($notifiable)->subject === 'Your Slatecrate login code',
+        );
+    });
+
     it('normalizes the email to lowercase', function () {
         requestLoginCode('Jane@Example.com');
 

@@ -79,7 +79,7 @@ it('returns 422 when the provider does not share an email', function () {
     Socialite::fake('github', ProviderUser::fake(['id' => 'gh-1', 'email' => null]));
 
     $this->getJson(route('auth.social.callback', 'github'))
-        ->assertJsonValidationErrors(['email' => 'Your github account does not share an email address.']);
+        ->assertJsonValidationErrors(['email' => 'Your GitHub account does not share an email address.']);
 
     expect(User::query()->count())->toBe(0);
 });
@@ -97,5 +97,5 @@ it('returns 401 when the provider rejects the callback', function () {
 
     $this->getJson(route('auth.social.callback', 'google'))
         ->assertUnauthorized()
-        ->assertJsonPath('message', 'Unable to authenticate with google.');
+        ->assertJsonPath('message', 'Unable to authenticate with Google.');
 });

@@ -43,12 +43,12 @@ class SocialLoginController extends Controller
         try {
             $providerUser = Socialite::driver($provider->value)->stateless()->user();
         } catch (InvalidStateException|ClientException) {
-            return response()->json(['message' => 'Unable to authenticate with '.$provider->value.'.'], 401);
+            return response()->json(['message' => 'Unable to authenticate with '.$provider->label().'.'], 401);
         }
 
         if (blank($providerUser->getEmail())) {
             throw ValidationException::withMessages([
-                'email' => 'Your '.$provider->value.' account does not share an email address.',
+                'email' => 'Your '.$provider->label().' account does not share an email address.',
             ]);
         }
 
